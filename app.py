@@ -216,7 +216,7 @@ if d:
         rows.append(row)
     st.dataframe(pd.DataFrame(rows), hide_index=True, width="stretch")
     st.caption("SLSQP: Dual, Startwert 0, ftol 1e-15, maxiter 1000 (bzw. scipy-Voreinstellungen, Startwert 0,1); trust-constr: gtol 1e-12, xtol 1e-14, maxiter 3000 (bzw. Voreinstellungen); "
-               "`SVC` und eigenes SMO mit C = 1e4. Die Zahl bei α > 0 hängt an Rundungsresten und an den Einstellungen des Lösers; mit Schwelle 1e-3 zählen alle acht Einstellungen in 99 bis 100 von 100 Instanzen richtig, "
+               "`SVC` und eigenes SMO mit C = 1e4. Die Zahl bei α > 0 hängt an Rundungsresten und an den Einstellungen des Lösers; mit der Schwelle α > 1e-3 · max α zählen alle acht Einstellungen in 99 bis 100 von 100 Instanzen richtig, "
                "die Genauigkeit der Marge schwankt aber zwischen 5e-11 und 6e-4. `SVC` (libsvm) liefert nur Stützvektoren, das ist kein Vergleich der Löserqualität bei α > 0. "
                "Die Erfolgsmeldung von SLSQP sagt über die Richtigkeit in diesen Instanzen nichts: Primal `success` in "
                + " und ".join(str(ev.studies()["A"]["saetze"][lb]["primal_success"]) for lb in "AB") + " von je 200 Instanzen, die Marge ist in "

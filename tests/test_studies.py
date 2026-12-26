@@ -1,6 +1,6 @@
 """`hmg_b2.json`: Konsistenz der eingefrorenen Studien und eine kleine Neuberechnung (`tools/hmg_make_b2.py --check`, scikit-learn nur hier und im Werkzeug).
 
-Die Neuberechnung ist auf der gleichen Plattform exakt für Zählungen und ein Band für Gleitkommazahlen; unter Linux sind `n_iter_` und Defizite nur als Band gleich (Linux-Lauf steht aus)."""
+Die Neuberechnung ist auf der gleichen Plattform exakt für Zählungen und ein Band für Gleitkommazahlen; unter Linux sind `n_iter_` und Defizite nur als Band gleich (die CI läuft unter Ubuntu)."""
 
 import importlib.util
 import json

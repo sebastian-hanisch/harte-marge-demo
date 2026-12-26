@@ -1,4 +1,4 @@
-"""Trennbarkeit: Test als lineares Programm (in Gleitkomma mit den Toleranzen von HiGHS) und das Zertifikat der Nicht-Trennbarkeit (Alternativsatz von Gordan als eigene Rechnung).
+"""Trennbarkeit: Test als lineares Programm (in Gleitkomma mit den Toleranzen von HiGHS) und das Zertifikat der Nicht-Trennbarkeit (Boyd und Vandenberghe, Abschn. 8.6.1; hier nach Gordan benannt).
 
 Trennbar heißt: es gibt (w, b) mit y_i (w.phi(x_i) + b) >= 1 für alle i. Im Eingaberaum (und in jedem expliziten Merkmalsraum) ist das ein lineares Programm.
 Genau eins von beiden gilt: das Programm ist zulässig, oder es gibt alpha >= 0, alpha != 0 mit sum alpha_i y_i = 0 und sum alpha_i y_i phi(x_i) = 0 (Zertifikat).

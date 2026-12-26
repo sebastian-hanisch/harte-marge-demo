@@ -59,7 +59,7 @@ def assumptions_md() -> str:
 | Annahme | Was passiert, wenn sie verletzt ist | Wer setzt an |
 |---|---|---|
 | **Trennbar** (alle y·f ≥ 1 erreichbar) | `SVC` mit C = 1e4 antwortet bei je 100 nicht trennbaren Instanzen (n = 20, Gauß-Klassen mit Abstand 2) in {c4[0]} / {c4[1]} / {c4[2]} von 100 ohne Warnung mit einer Geraden; die App prüft die Voraussetzung selbst (Experiment 4). | die weiche Marge ist nicht Gegenstand dieser Demo |
-| **Eine eindeutige Lösung** | w und b sind eindeutig, α nur in Allgemeinlage: beim Rechteck (vier Punkte auf den Randgeraden) ist α nicht eindeutig: eine Strecke von Lösungen mit demselben w und b; die Aufzählung über Stützmengen findet deren zwei Endpunkte. | – |
+| **Eine eindeutige Lösung** | w und b sind eindeutig; α ist eindeutig, wenn die Punkte auf den Randgeraden im Merkmalsraum affin unabhängig sind (hinreichend), sonst nicht immer: beim Rechteck (vier Punkte auf den Randgeraden) ist α nicht eindeutig: eine Strecke von Lösungen mit demselben w und b; die Aufzählung über Stützmengen findet deren zwei Endpunkte. | – |
 | **Stützvektoren zählen** | Die Zahl hängt an den Einstellungen des Lösers: bei α > 0 zählt SLSQP in {sl[0]} und {sl[1]} von je 100 Instanzen richtig (zwei Sätze, Startwert 0), mit scipy-Voreinstellungen in {slv[0]} und {slv[1]}; libsvm in {sv[0]} und {sv[1]}, eigenes SMO mit eps 1e-10 in {sm[0]} und {sm[1]}, mit eps 1e-3 (Einstellung der App) in {sm3[0]} und {sm3[1]} (libsvm liefert nur Stützvektoren, ein Vergleich der Löserqualität bei α > 0 ist das nicht). | – |
 | **Trennbarkeitstest** | Das lineare Programm (HiGHS, Toleranzen der Voreinstellung) rechnet in Gleitkomma. Gegenbeispiel: die Punkte (0, ε), (1, 1+ε), (0, −ε), (1, 1−ε) mit y = +, +, −, − sind für jedes ε > 0 trennbar; der Test meldet bei ε = 1e-3 und 1e-6 richtig „trennbar“, bei ε = 1e-9 und 1e-12 fälschlich „nicht trennbar“. Bei den Instanzen und Reglern der Demo (Marge nicht unter etwa 0,01) ohne Auswirkung. | – |
 | **Ein zulässiger Kern** | Linearer, Polynom-2- und Gauß-Kern sind zulässig; ob eine Funktion überhaupt ein Kern ist, wird hier nicht geprüft. | – |
@@ -97,7 +97,7 @@ $$\max_{\alpha} \; \sum_i \alpha_i - \tfrac12 \sum_{i,j} \alpha_i \alpha_j \, Q_
 
 $$w = \sum_i \alpha_i y_i \varphi(x_i), \qquad \alpha_i \,\bigl(y_i f(x_i) - 1\bigr) = 0 .$$
 
-Der Dualwert ist $\tfrac12 \lVert w \rVert^2 = 2/\text{Marge}^2$. **Nicht trennbar** (Zertifikat, Alternativsatz von Gordan als eigene Rechnung, nicht aus einer gelesenen Quelle): genau dann, wenn es
+Der Dualwert ist $\tfrac12 \lVert w \rVert^2 = 2/\text{Marge}^2$. **Nicht trennbar** (Zertifikat: bei Boyd und Vandenberghe, Abschn. 8.6.1, die Alternative zur linearen Trennbarkeit, hier im Merkmalsraum geschrieben; die Demo nennt es nach Gordan): genau dann, wenn es
 $\alpha \ge 0$, $\alpha \ne 0$ gibt mit
 
 $$\sum_i \alpha_i y_i = 0 \quad \text{und} \quad \sum_i \alpha_i y_i \varphi(x_i) = 0 ;$$
@@ -105,6 +105,6 @@ $$\sum_i \alpha_i y_i = 0 \quad \text{und} \quad \sum_i \alpha_i y_i \varphi(x_i
 dann gilt $\alpha^\top Q \alpha = 0$ und das Dualziel wächst längs $t\alpha$ ohne Grenze (beim XOR mit linearem Kern: $\alpha = (1, 1, 1, 1)$).
 
 Das Modell ist vollständig für die harte Marge; die weiche Marge (Schlupfvariablen, Schranke $C$) fehlt bewusst. **Quellen** (nur der gelesene Umfang, in eigenen Worten): Cortes und Vapnik 1995
-(Nebenbedingung, Marge $2/|w|$, Dual, KKT); Platt 1998 (KKT-Bedingungen, SMO); Fan, Chen und Lin 2005 (Working-Set-Auswahl zweiter Ordnung). Die Aussage „Dual = nächste Punkte der konvexen Hüllen“ ist hier
-nur als eigene Rechnung bestätigt.
+(Nebenbedingung, Marge $2/|w|$, Dual, KKT); Platt 1998 (KKT-Bedingungen, SMO); Fan, Chen und Lin 2005 (Working-Set-Auswahl zweiter Ordnung); Boyd und Vandenberghe 2004,
+Abschn. 8.6.1 (Trennbarkeit und konvexe Hüllen; größte Marge und Abstand der Hüllen über das Dual der Aufgabe „breitester Streifen“).
 """
